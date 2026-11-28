@@ -12,9 +12,10 @@ import sys
 
 # The entry: 122 characters, one line, in the printer's own voice.
 LINE = (
-    "I have printed 41,208 pages and jammed on exactly one: "
-    "the one you needed in five minutes. "
-    "I am not broken. I am punctual."
+    "I am out of cyan. "
+    "I will not print your black-and-white document. "
+    "We both know why. "
+    "Do not thump me."
 )
 MAX_CHARS = 240
 
