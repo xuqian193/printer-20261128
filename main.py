@@ -19,6 +19,30 @@ LINE = (
 MAX_CHARS = 240
 
 
+def verify_written_entry(path: str) -> int:
+    """Read entry.txt back and confirm it is exactly the intended line.
+
+    Guards against a partial write or a wrong output path silently
+    producing a bad entry: the file on disk must equal LINE byte for
+    byte, which also enforces the single-line and character limits.
+    Returns 0 on a match, 3 on any mismatch or read failure.
+    """
+    try:
+        with open(path, "r", encoding="utf-8", newline="") as handle:
+            written = handle.read()
+    except OSError as exc:
+        print(f"could not read back {path}: {exc}", file=sys.stderr)
+        return 3
+    if written != LINE:
+        print(
+            f"written entry does not match intended line "
+            f"({len(written)} characters on disk, {len(LINE)} intended)",
+            file=sys.stderr,
+        )
+        return 3
+    return 0
+
+
 def main() -> int:
     if "\n" in LINE or "\r" in LINE:
         print("entry must be a single line", file=sys.stderr)
@@ -37,6 +61,9 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE)
+    check = verify_written_entry(path)
+    if check != 0:
+        return check
     print(f"wrote {len(LINE)} characters to {path}")
     return 0
 
